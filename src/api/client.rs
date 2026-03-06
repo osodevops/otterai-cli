@@ -177,10 +177,7 @@ impl OtterClient {
     }
 
     /// Attach all required headers to a request builder
-    async fn attach_session(
-        &self,
-        mut req: reqwest::RequestBuilder,
-    ) -> reqwest::RequestBuilder {
+    async fn attach_session(&self, mut req: reqwest::RequestBuilder) -> reqwest::RequestBuilder {
         // Standard headers
         req = req
             .header(USER_AGENT, &self.network.user_agent)

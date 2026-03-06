@@ -163,10 +163,7 @@ fn summarise_user(raw: &serde_json::Value) -> serde_json::Value {
     // name
     if let Some(u) = user {
         if let Some(first) = u.get("first_name").and_then(|v| v.as_str()) {
-            let last = u
-                .get("last_name")
-                .and_then(|v| v.as_str())
-                .unwrap_or("");
+            let last = u.get("last_name").and_then(|v| v.as_str()).unwrap_or("");
             let name = format!("{first} {last}").trim().to_string();
             if !name.is_empty() {
                 summary.insert("name".into(), serde_json::Value::String(name));
